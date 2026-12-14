@@ -1,0 +1,3654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Zodiac Kitchen — After Dark | Culinary Catalogue & Recipe Holder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Dark Luxury Culinary Colour System */
+      --bg-main: #101110;
+      --bg-secondary: #151615;
+      --bg-elevated: #1b1d1b;
+      --bg-card: #202220;
+      --bg-modal: #181a18;
+
+      --glass-surface: rgba(24, 26, 24, 0.72);
+      --glass-elevated: rgba(32, 34, 32, 0.68);
+      --glass-border: rgba(245, 241, 233, 0.13);
+      --glass-highlight: rgba(201, 174, 130, 0.24);
+
+      --text-primary: #f5f1e9;
+      --text-secondary: #b8b3aa;
+      --text-muted: #85847e;
+
+      --border-hairline: rgba(245, 241, 233, 0.11);
+      --border-strong: rgba(245, 241, 233, 0.22);
+
+      --accent-burgundy: #9f3037;
+      --accent-culinary-red: #b8292f;
+      --accent-champagne: #c9ae82;
+      --accent-amber: #c97a2b;
+      --accent-kitchen-green: #77866a;
+      --image-overlay: rgba(10, 11, 10, 0.25);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-ambient: 0 18px 44px rgba(0, 0, 0, 0.42);
+      --shadow-glass: 0 22px 54px rgba(0, 0, 0, 0.52);
+      --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.78);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg-main);
+    }
+
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.62;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Kitchen Lighting System */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .ambient-glow--champagne {
+      width: 68vw;
+      height: 52vh;
+      top: -12vh;
+      right: -8vw;
+      background: radial-gradient(circle, rgba(201, 174, 130, 0.085) 0%, rgba(201, 174, 130, 0.02) 45%, transparent 72%);
+      animation: emberDriftOne 22s ease-in-out infinite alternate;
+    }
+
+    .ambient-glow--ember {
+      width: 56vw;
+      height: 48vh;
+      top: 18vh;
+      left: -14vw;
+      background: radial-gradient(circle, rgba(159, 48, 55, 0.075) 0%, rgba(184, 41, 47, 0.02) 46%, transparent 72%);
+      animation: emberDriftTwo 28s ease-in-out infinite alternate;
+    }
+
+    .ambient-glow--hearth {
+      width: 50vw;
+      height: 40vh;
+      bottom: -14vh;
+      right: 18vw;
+      background: radial-gradient(circle, rgba(201, 122, 43, 0.045) 0%, transparent 70%);
+      animation: emberDriftOne 32s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes emberDriftOne {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(-3vw, 2.5vh, 0) scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    @keyframes emberDriftTwo {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate3d(3.5vw, -2vh, 0) scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    .site-header,
+    .container,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--accent-champagne);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Glassmorphic Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(20, 22, 20, 0.94);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    @supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+      .site-header {
+        background: linear-gradient(180deg, rgba(24, 26, 24, 0.84) 0%, rgba(18, 20, 18, 0.76) 100%);
+        backdrop-filter: blur(18px) saturate(125%);
+        -webkit-backdrop-filter: blur(18px) saturate(125%);
+      }
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 15px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wordmark {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.25s var(--ease-editorial);
+    }
+
+    .brand-wordmark:hover {
+      color: var(--accent-champagne);
+    }
+
+    .brand-edition {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+    }
+
+    .brand-handle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 470px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background-color: rgba(27, 29, 27, 0.88);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial), box-shadow 0.25s var(--ease-editorial);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-champagne);
+      background-color: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(201, 174, 130, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .saved-toggle-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: linear-gradient(180deg, rgba(32, 34, 32, 0.85), rgba(24, 26, 24, 0.9));
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-editorial), border-color 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial);
+    }
+
+    .saved-toggle-btn:hover {
+      border-color: var(--accent-champagne);
+      background: var(--bg-card);
+    }
+
+    .saved-toggle-btn:active {
+      transform: scale(0.98);
+    }
+
+    .saved-toggle-btn.active {
+      background: linear-gradient(180deg, #ab363e 0%, var(--accent-burgundy) 100%);
+      border-color: rgba(245, 241, 233, 0.26);
+      color: var(--text-primary);
+    }
+
+    .count-pill {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(245, 241, 233, 0.08);
+      color: var(--accent-champagne);
+    }
+
+    .saved-toggle-btn.active .count-pill {
+      background-color: rgba(16, 17, 16, 0.34);
+      color: var(--text-primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 28px 104px;
+    }
+
+    /* Dark Editorial Hero */
+    .hero {
+      padding: 54px 0 46px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.45rem, 4.6vw, 3.9rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.72;
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--accent-champagne);
+    }
+
+    .hero-meta-sep {
+      color: var(--text-muted);
+    }
+
+    /* Featured Hero Culinary Frame */
+    .hero-feature-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-glass);
+      cursor: pointer;
+      transition: transform 0.45s var(--ease-editorial), border-color 0.3s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial);
+    }
+
+    .hero-feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 174, 130, 0.4);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    /* Food Photography Frame */
+    .food-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .hero-feature-card .food-visual {
+      aspect-ratio: 4 / 3.5;
+    }
+
+    .food-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.7s var(--ease-editorial);
+    }
+
+    .dish-card:hover .food-photo,
+    .hero-feature-card:hover .food-photo {
+      transform: scale(1.04);
+    }
+
+    .food-visual.img-fallback {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(201, 174, 130, 0.16), transparent 55%),
+        linear-gradient(145deg, #232523 0%, #141514 100%);
+    }
+
+    .food-visual.img-fallback::before {
+      content: attr(data-fallback-label);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--accent-champagne);
+      opacity: 0.75;
+      z-index: 1;
+    }
+
+    /* Subtle edge vignette */
+    .food-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        var(--image-overlay) 0%,
+        transparent 24%,
+        transparent 72%,
+        rgba(10, 11, 10, 0.54) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .visual-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slot-pill {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 17, 16, 0.82);
+      color: var(--accent-champagne);
+      border: 1px solid rgba(245, 241, 233, 0.15);
+    }
+
+    @supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+      .slot-pill,
+      .bookmark-btn,
+      .visual-cta-pill {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    }
+
+    .bookmark-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 241, 233, 0.2);
+      background: rgba(16, 17, 16, 0.78);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: transform 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial), border-color 0.25s var(--ease-editorial);
+    }
+
+    .bookmark-btn:hover {
+      transform: scale(1.08);
+      border-color: var(--accent-champagne);
+    }
+
+    .bookmark-btn:active {
+      transform: scale(0.95);
+    }
+
+    .bookmark-btn.saved {
+      background-color: var(--accent-burgundy);
+      border-color: rgba(245, 241, 233, 0.28);
+      color: var(--text-primary);
+    }
+
+    .visual-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .visual-course-tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 17, 16, 0.76);
+      color: var(--text-primary);
+      border: 1px solid rgba(245, 241, 233, 0.14);
+    }
+
+    .visual-cta-pill {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 17, 16, 0.82);
+      color: var(--text-primary);
+      border: 1px solid rgba(245, 241, 233, 0.18);
+      transition: border-color 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial);
+    }
+
+    .dish-card:hover .visual-cta-pill,
+    .hero-feature-card:hover .visual-cta-pill {
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+    }
+
+    /* Tonight's Pass — Curated Tasting Experience */
+    .tonights-pass {
+      margin-top: 38px;
+      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(28, 30, 28, 0.92) 0%, rgba(20, 22, 20, 0.95) 100%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
+      .tonights-pass {
+        background: linear-gradient(135deg, rgba(31, 33, 31, 0.72) 0%, rgba(20, 22, 20, 0.82) 100%);
+        backdrop-filter: blur(18px) saturate(120%);
+        -webkit-backdrop-filter: blur(18px) saturate(120%);
+      }
+    }
+
+    .tonights-pass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 15%, rgba(201, 174, 130, 0.08), transparent 48%);
+      pointer-events: none;
+    }
+
+    .pass-header {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .pass-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+      margin-bottom: 6px;
+    }
+
+    .pass-heading-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pass-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .pass-tagline {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-style: italic;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.15rem;
+    }
+
+    .pass-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pass-arrow-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(24, 26, 24, 0.85);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-editorial);
+    }
+
+    .pass-arrow-btn:hover {
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+    }
+
+    .pass-arrow-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pass-filters-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .pass-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pass-filter-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pass-chip {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: rgba(16, 17, 16, 0.55);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-editorial);
+    }
+
+    .pass-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pass-chip.active {
+      background: rgba(201, 174, 130, 0.16);
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+      font-weight: 500;
+    }
+
+    .pass-stage {
+      position: relative;
+      padding-top: 22px;
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .pass-numeral-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-right: 1px solid var(--border-hairline);
+      padding-right: 18px;
+    }
+
+    .pass-numeral {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 3.1rem;
+      font-weight: 500;
+      line-height: 0.95;
+      color: var(--accent-champagne);
+    }
+
+    .pass-numeral-sub {
+      margin-top: 6px;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pass-spotlight-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pass-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+    }
+
+    .intensity-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .intensity-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-champagne);
+    }
+
+    .intensity-dot[data-intensity="Bold"]::before,
+    .intensity-dot[data-intensity="Intense"]::before {
+      background-color: var(--accent-culinary-red);
+    }
+
+    .pass-dish-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .pass-cue-line {
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-left: 2px solid var(--accent-burgundy);
+      padding-left: 12px;
+    }
+
+    .pass-cue-line strong {
+      color: var(--accent-champagne);
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    .pass-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .pass-open-btn {
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(245, 241, 233, 0.24);
+      background: linear-gradient(180deg, #ab363e 0%, var(--accent-burgundy) 100%);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-editorial), filter 0.25s var(--ease-editorial), border-color 0.25s var(--ease-editorial);
+    }
+
+    .pass-open-btn:hover {
+      border-color: var(--accent-champagne);
+      filter: brightness(1.06);
+    }
+
+    .pass-open-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pass-jump-select {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      max-width: 220px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 32px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(24, 26, 24, 0.78);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-editorial);
+    }
+
+    @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+      .filter-pill {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .filter-pill:active {
+      transform: scale(0.98);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(180deg, #ab363e 0%, var(--accent-burgundy) 100%);
+      border-color: rgba(245, 241, 233, 0.24);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .results-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .results-count {
+      font-size: 12.5px;
+      color: var(--accent-champagne);
+      letter-spacing: 0.04em;
+    }
+
+    .clear-filters-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-editorial);
+    }
+
+    .clear-filters-btn:hover {
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+    }
+
+    /* Dark Gallery Catalogue Grid */
+    .catalogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+      gap: 28px;
+    }
+
+    .dish-card {
+      background: linear-gradient(180deg, rgba(34, 36, 34, 0.94) 0%, rgba(27, 29, 27, 0.98) 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.35s var(--ease-editorial),
+        border-color 0.3s var(--ease-editorial),
+        box-shadow 0.35s var(--ease-editorial);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 174, 130, 0.36);
+      box-shadow: var(--shadow-ambient);
+    }
+
+    .dish-visual-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .dish-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .dish-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .dish-pass-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+    }
+
+    .dish-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.44rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-primary);
+      transition: color 0.25s var(--ease-editorial);
+    }
+
+    .dish-card:hover .dish-title {
+      color: var(--accent-champagne);
+    }
+
+    .dish-summary {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.56;
+      flex: 1;
+    }
+
+    .dish-pass-cue {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(16, 17, 16, 0.45);
+      border-left: 2px solid var(--accent-burgundy);
+      line-height: 1.45;
+    }
+
+    .dish-footer {
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--accent-champagne);
+    }
+
+    /* Dark Cookbook Recipe Holder Modal */
+    .recipe-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 11, 10, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    @supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+      .recipe-backdrop {
+        background: rgba(10, 11, 10, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+    }
+
+    .recipe-backdrop.open {
+      display: flex;
+      animation: fadeOverlay 0.28s var(--ease-editorial);
+    }
+
+    @keyframes fadeOverlay {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .recipe-holder {
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      background-color: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: riseModal 0.36s var(--ease-editorial);
+    }
+
+    @supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+      .recipe-holder {
+        background: linear-gradient(180deg, rgba(26, 28, 26, 0.94) 0%, rgba(21, 23, 21, 0.97) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+    }
+
+    @keyframes riseModal {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .holder-topbar {
+      padding: 15px 24px;
+      background-color: rgba(21, 22, 21, 0.92);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .holder-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+    }
+
+    .holder-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-editorial);
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.burgundy-active {
+      background-color: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: var(--text-primary);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 17px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.22s var(--ease-editorial);
+    }
+
+    .close-btn:hover {
+      background-color: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+    }
+
+    .holder-scroll {
+      overflow-y: auto;
+      padding: 28px;
+    }
+
+    .holder-hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 30px;
+      align-items: start;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .holder-img-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .holder-img-frame .food-visual {
+      aspect-ratio: 1 / 1;
+    }
+
+    .holder-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .holder-desc {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    /* Section 02 — Chef's Pass inside Modal */
+    .holder-pass-card {
+      margin-bottom: 16px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(32, 34, 32, 0.85), rgba(23, 25, 23, 0.92));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .holder-pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .holder-pass-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+    }
+
+    .holder-pass-cue {
+      font-size: 13px;
+      color: var(--text-primary);
+      border-left: 2px solid var(--accent-burgundy);
+      padding-left: 10px;
+    }
+
+    .holder-pass-cue span {
+      color: var(--accent-champagne);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+
+    /* Section 03 — Kitchen Overview Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-champagne);
+    }
+
+    /* Controls & Instrument-Grade Kitchen Timer */
+    .tools-row {
+      display: grid;
+      grid-template-columns: 0.85fr 1.45fr;
+      gap: 12px;
+    }
+
+    .control-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .panel-caption {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scale-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .scale-btn {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-editorial);
+    }
+
+    .scale-btn:hover {
+      border-color: var(--accent-champagne);
+      color: var(--text-primary);
+    }
+
+    .scale-btn.active {
+      background-color: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Instrument-Grade Kitchen Timer */
+    .timer-instrument {
+      background: linear-gradient(180deg, rgba(31, 33, 31, 0.96) 0%, rgba(21, 23, 21, 0.98) 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.3s var(--ease-editorial);
+    }
+
+    .timer-instrument[data-timer-state="running"] {
+      border-color: rgba(201, 174, 130, 0.38);
+    }
+
+    .timer-instrument[data-timer-state="completed"] {
+      border-color: var(--accent-culinary-red);
+    }
+
+    .timer-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-dial-cluster {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .timer-ring-svg {
+      width: 40px;
+      height: 40px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-track {
+      fill: none;
+      stroke: rgba(245, 241, 233, 0.12);
+      stroke-width: 3;
+    }
+
+    .timer-ring-progress {
+      fill: none;
+      stroke: var(--accent-champagne);
+      stroke-width: 3;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear, stroke 0.25s var(--ease-editorial);
+    }
+
+    .timer-instrument[data-timer-state="completed"] .timer-ring-progress {
+      stroke: var(--accent-culinary-red);
+    }
+
+    .timer-readout {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timer-dial-label {
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .timer-digits {
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--accent-champagne);
+      line-height: 1.2;
+    }
+
+    .timer-instrument[data-timer-state="completed"] .timer-digits {
+      color: var(--accent-culinary-red);
+    }
+
+    .timer-actions-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-presets-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .timer-presets-list {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .timer-btn {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-editorial);
+    }
+
+    .timer-btn:hover {
+      border-color: var(--accent-champagne);
+      color: var(--text-primary);
+    }
+
+    .timer-btn.active-preset {
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+    }
+
+    .timer-btn.primary {
+      background-color: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .timer-custom-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .timer-custom-input {
+      width: 48px;
+      padding: 3px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    /* Cookbook Body: Ingredients & Method */
+    .holder-body {
+      padding-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.38fr;
+      gap: 34px;
+    }
+
+    .section-heading {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-champagne);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-nav-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-mini-btn {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 10.5px;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-editorial);
+    }
+
+    .step-mini-btn:hover {
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+    }
+
+    .ingredient-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ingredient-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.22s var(--ease-editorial), border-color 0.22s var(--ease-editorial);
+    }
+
+    .ingredient-item:hover {
+      background-color: var(--bg-card);
+      border-color: var(--border-strong);
+    }
+
+    .ingredient-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent-burgundy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ingredient-item strong {
+      color: var(--accent-champagne);
+      font-weight: 500;
+    }
+
+    .ingredient-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .ingredient-item.checked strong {
+      color: var(--text-muted);
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step-item {
+      counter-increment: step;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      display: flex;
+      gap: 15px;
+      cursor: pointer;
+      transition:
+        background-color 0.25s var(--ease-editorial),
+        border-color 0.25s var(--ease-editorial),
+        box-shadow 0.25s var(--ease-editorial);
+    }
+
+    .step-item:hover {
+      background-color: var(--bg-card);
+    }
+
+    .step-item.active-step {
+      background: linear-gradient(135deg, rgba(38, 40, 38, 0.95), rgba(29, 31, 29, 0.98));
+      border-color: var(--glass-highlight);
+      border-left-color: var(--accent-burgundy);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .step-item::before {
+      content: counter(step, decimal-leading-zero);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-champagne);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .step-item.active-step::before {
+      color: var(--accent-culinary-red);
+    }
+
+    .step-text {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .step-item.active-step .step-text {
+      color: var(--text-primary);
+    }
+
+    .kitchen-note {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(159, 48, 55, 0.14);
+      border: 1px solid rgba(159, 48, 55, 0.35);
+      border-left: 3px solid var(--accent-burgundy);
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .kitchen-note strong {
+      color: var(--accent-champagne);
+      font-weight: 500;
+    }
+
+    .holder-nav-footer {
+      padding: 14px 24px;
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-secondary);
+      padding: 32px 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .site-footer a {
+      color: var(--accent-champagne);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201, 174, 130, 0.35);
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 38px 0 36px;
+        gap: 28px;
+      }
+
+      .pass-stage {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .pass-numeral-box {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding-right: 0;
+        padding-bottom: 12px;
+      }
+
+      .pass-cta-group {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .pass-filters-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .holder-hero,
+      .holder-body,
+      .tools-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .holder-img-frame {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner,
+      .container {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .header-controls {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .tonights-pass {
+        padding: 20px 18px;
+      }
+
+      .holder-scroll {
+        padding: 20px 18px;
+      }
+
+      .holder-topbar,
+      .holder-nav-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .ambient-glow {
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .ambient-stage,
+      .site-header,
+      .tonights-pass,
+      .filter-bar,
+      .catalogue-grid,
+      .site-footer,
+      .holder-topbar,
+      .holder-nav-footer,
+      .tools-row,
+      .step-nav-mini {
+        display: none !important;
+      }
+
+      .recipe-backdrop {
+        position: static;
+        background: none;
+        padding: 0;
+      }
+
+      .recipe-holder {
+        max-height: none;
+        background: #ffffff;
+        color: #111111;
+        box-shadow: none;
+        border: none;
+      }
+
+      .stat-panel,
+      .holder-pass-card,
+      .ingredient-item,
+      .step-item {
+        background: #f8f8f8 !important;
+        color: #111111 !important;
+        border-color: #dddddd !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--champagne"></div>
+    <div class="ambient-glow ambient-glow--ember"></div>
+    <div class="ambient-glow ambient-glow--hearth"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#" class="brand-wordmark">The Zodiac Kitchen</a>
+        <span class="brand-edition">After Dark</span>
+        <span class="brand-handle">@thezodiackitchen</span>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search dishes or ingredients..."
+            aria-label="Search dishes or ingredients"
+          />
+        </div>
+
+        <button type="button" id="savedFilterBtn" class="saved-toggle-btn" aria-pressed="false">
+          <span>Saved</span>
+          <span id="savedCountBadge" class="count-pill">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-editorial">
+        <p class="hero-eyebrow">The Zodiac Kitchen · Evening Culinary Archive</p>
+        <h1 id="heroHeading" class="hero-title">A LITTLE SOMETHING GOOD IS ALWAYS COOKING.</h1>
+        <p class="hero-copy">
+          Step into the kitchen after hours. Warm overhead light across wooden counters, red ceramic
+          bowls against deep charcoal surfaces, and an intimate catalogue of signature dishes. Select
+          any dish to open its interactive Recipe Holder.
+        </p>
+        <div class="hero-meta-strip">
+          <span>14 Signature Plates</span>
+          <span class="hero-meta-sep">•</span>
+          <span>Interactive Recipe Holder</span>
+          <span class="hero-meta-sep">•</span>
+          <span>Scalable Ingredients & Kitchen Timer</span>
+        </div>
+      </div>
+
+      <div id="heroFeaturedCard" class="hero-feature-card" role="button" tabindex="0"></div>
+    </section>
+
+    <!-- Tonight's Pass — Curated Chef's Tasting Experience -->
+    <section class="tonights-pass" aria-labelledby="tonightsPassHeading">
+      <div class="pass-header">
+        <div>
+          <p class="pass-kicker">Chef's Pass · Evening Tasting Selection</p>
+          <div class="pass-heading-row">
+            <h2 id="tonightsPassHeading" class="pass-title">TONIGHT'S PASS</h2>
+            <p class="pass-tagline">Fourteen plates. One kitchen. Endless reasons to stay.</p>
+          </div>
+        </div>
+
+        <div class="pass-nav-controls">
+          <button type="button" id="passPrevBtn" class="pass-arrow-btn" aria-label="Previous plate on tonight's pass">
+            ← Prev Plate
+          </button>
+          <button type="button" id="passNextBtn" class="pass-arrow-btn" aria-label="Next plate on tonight's pass">
+            Next Plate →
+          </button>
+        </div>
+      </div>
+
+      <div class="pass-filters-bar">
+        <div class="pass-filter-group" role="group" aria-label="Filter pass by service course">
+          <span class="pass-filter-label">Course</span>
+          <div id="passCoursePills" class="pass-filter-group"></div>
+        </div>
+
+        <div class="pass-filter-group" role="group" aria-label="Filter pass by culinary intensity">
+          <span class="pass-filter-label">Intensity</span>
+          <div id="passIntensityPills" class="pass-filter-group"></div>
+        </div>
+      </div>
+
+      <div id="passStage" class="pass-stage"></div>
+    </section>
+
+    <div class="filter-bar">
+      <div id="categoryPills" class="filter-pills" role="tablist" aria-label="Dish categories"></div>
+      <div class="results-status-wrap">
+        <div id="resultsCount" class="results-count" aria-live="polite"></div>
+        <button type="button" id="resetAllFiltersBtn" class="clear-filters-btn" hidden>
+          Reset Filters
+        </button>
+      </div>
+    </div>
+
+    <section id="catalogueGrid" class="catalogue-grid" aria-label="Recipe catalogue"></section>
+  </main>
+
+  <!-- Dark Cookbook Recipe Holder Modal -->
+  <div
+    id="recipeBackdrop"
+    class="recipe-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="holderDishTitle"
+  >
+    <article class="recipe-holder" id="recipeHolder">
+      <div class="holder-topbar">
+        <span class="holder-label">The Zodiac Kitchen · Recipe Holder</span>
+        <div class="holder-actions">
+          <button type="button" id="holderSaveBtn" class="action-btn">Save Recipe</button>
+          <button type="button" id="holderPrintBtn" class="action-btn">Print</button>
+          <button type="button" id="closeHolderBtn" class="close-btn" aria-label="Close recipe holder">
+            ×
+          </button>
+        </div>
+      </div>
+
+      <div class="holder-scroll" id="holderScroll">
+        <!-- 01 — Recipe Identity -->
+        <div class="holder-hero">
+          <div class="holder-img-frame">
+            <div id="holderImgPlaceholder" class="food-visual"></div>
+          </div>
+
+          <div>
+            <p id="holderCategory" class="hero-eyebrow" style="margin-bottom: 6px;"></p>
+            <h2 id="holderDishTitle" class="holder-title"></h2>
+            <p id="holderDishDesc" class="holder-desc"></p>
+
+            <!-- 02 — Chef's Pass -->
+            <div class="holder-pass-card" aria-label="Chef's Pass metadata">
+              <div class="holder-pass-top">
+                <div class="holder-pass-badge-group">
+                  <span id="holderPassPlate"></span>
+                  <span>•</span>
+                  <span id="holderPassCourse"></span>
+                  <span>•</span>
+                  <span id="holderPassIntensity" class="intensity-dot"></span>
+                </div>
+              </div>
+              <p id="holderPassCue" class="holder-pass-cue"></p>
+            </div>
+
+            <!-- 03 — Kitchen Overview -->
+            <div class="stats-grid">
+              <div class="stat-panel">
+                <div class="stat-label">Prep Time</div>
+                <div id="holderPrep" class="stat-value"></div>
+              </div>
+              <div class="stat-panel">
+                <div class="stat-label">Cook Time</div>
+                <div id="holderCook" class="stat-value"></div>
+              </div>
+              <div class="stat-panel">
+                <div class="stat-label">Total Est.</div>
+                <div id="holderTotalTime" class="stat-value"></div>
+              </div>
+              <div class="stat-panel">
+                <div class="stat-label">Yield</div>
+                <div id="holderYield" class="stat-value"></div>
+              </div>
+            </div>
+
+            <div class="tools-row">
+              <div class="control-panel">
+                <span class="panel-caption">Portion Scale</span>
+                <div class="scale-btns" role="group" aria-label="Portion scale">
+                  <button type="button" class="scale-btn" data-scale="0.5">0.5×</button>
+                  <button type="button" class="scale-btn active" data-scale="1">1×</button>
+                  <button type="button" class="scale-btn" data-scale="2">2×</button>
+                </div>
+              </div>
+
+              <!-- Instrument-Grade Kitchen Timer -->
+              <div id="timerInstrument" class="timer-instrument" data-timer-state="idle" aria-label="Kitchen timer">
+                <div class="timer-main-row">
+                  <div class="timer-dial-cluster">
+                    <div class="timer-ring-wrap" aria-hidden="true">
+                      <svg class="timer-ring-svg" viewBox="0 0 40 40">
+                        <circle class="timer-ring-track" cx="20" cy="20" r="16"></circle>
+                        <circle
+                          id="timerRingProgress"
+                          class="timer-ring-progress"
+                          cx="20"
+                          cy="20"
+                          r="16"
+                          stroke-dasharray="100.53"
+                          stroke-dashoffset="0"
+                        ></circle>
+                      </svg>
+                    </div>
+                    <div class="timer-readout">
+                      <span id="timerStateLabel" class="timer-dial-label">Timer · Ready</span>
+                      <span id="timerDisplay" class="timer-digits">10:00</span>
+                    </div>
+                  </div>
+
+                  <div class="timer-actions-cluster">
+                    <button type="button" id="timerStartPauseBtn" class="timer-btn primary">Start</button>
+                    <button type="button" id="timerResetBtn" class="timer-btn">Reset</button>
+                    <button
+                      type="button"
+                      id="timerMuteBtn"
+                      class="timer-btn"
+                      aria-label="Mute completion chime"
+                      aria-pressed="false"
+                      title="Toggle chime audio"
+                    >
+                      Sound On
+                    </button>
+                  </div>
+                </div>
+
+                <div class="timer-presets-row">
+                  <div class="timer-presets-list" role="group" aria-label="Timer presets">
+                    <button type="button" class="timer-btn" data-timer-min="1">1m</button>
+                    <button type="button" class="timer-btn" data-timer-min="3">3m</button>
+                    <button type="button" class="timer-btn" data-timer-min="5">5m</button>
+                    <button type="button" class="timer-btn" data-timer-min="10">10m</button>
+                    <button type="button" class="timer-btn" data-timer-min="15">15m</button>
+                  </div>
+                  <form id="timerCustomForm" class="timer-custom-form">
+                    <label for="timerCustomInput" class="sr-only">Custom timer minutes</label>
+                    <input
+                      type="number"
+                      id="timerCustomInput"
+                      class="timer-custom-input"
+                      min="1"
+                      max="180"
+                      placeholder="Min"
+                      aria-label="Custom minutes"
+                    />
+                    <button type="submit" class="timer-btn">Set</button>
+                  </form>
+                </div>
+                <div id="timerLiveAnnouncement" class="sr-only" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 — Ingredient Station & 05 — Cooking Method -->
+        <div class="holder-body">
+          <div>
+            <div class="section-heading">
+              <span>04 · Ingredient Station</span>
+              <span id="checkedProgress" style="font-weight: 400; color: var(--text-muted);">0 ready</span>
+            </div>
+            <ul id="holderIngredients" class="ingredient-list"></ul>
+          </div>
+
+          <div>
+            <div class="section-heading">
+              <span>05 · Cooking Method</span>
+              <span class="step-nav-mini">
+                <button type="button" id="prevStepBtn" class="step-mini-btn" aria-label="Previous cooking step">
+                  ↑ Prev
+                </button>
+                <button type="button" id="nextStepBtn" class="step-mini-btn" aria-label="Next cooking step">
+                  Next ↓
+                </button>
+              </span>
+            </div>
+            <ol id="holderSteps" class="step-list"></ol>
+            <!-- 06 — Final Notes -->
+            <div id="holderNote" class="kitchen-note"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="holder-nav-footer">
+        <button type="button" id="prevRecipeBtn" class="action-btn">← Previous Dish</button>
+        <span id="holderIndexIndicator" style="font-size: 12px; color: var(--accent-champagne);"></span>
+        <button type="button" id="nextRecipeBtn" class="action-btn">Next Dish →</button>
+      </div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    The Zodiac Kitchen — After Dark ·
+    <a href="https://www.instagram.com/thezodiackitchen" target="_blank" rel="noopener noreferrer">
+      @thezodiackitchen
+    </a>
+    · Darkness Is the Canvas. Food Is the Art.
+  </footer>
+
+  <!-- GSAP + ScrollTrigger + Lenis CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+
+  <script>
+    const RECIPES = [
+      {
+        id: "fiery-chili-noodles-dumplings-wood",
+        code: "PLATE 01",
+        title: "Fiery Chili Noodles with Jammy Egg & Dumplings",
+        category: "Noodles & Bowls",
+        serviceCourse: "Main Course",
+        intensity: "Bold",
+        passCue: "Finish with jammy yolk halves and crisp dumplings right before service.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.36.jpeg",
+        altText: "Spicy chili noodles in a red-and-white patterned bowl with jammy egg and pan-seared dumplings on a wooden table",
+        summary: "Glossy, spicy savory noodles topped with a jammy egg and pan-seared dumplings in a red-and-white patterned ceramic bowl.",
+        prep: "10 min",
+        cook: "12 min",
+        defaultTimerMinutes: 7,
+        baseServings: 2,
+        ingredients: [
+          { qty: 2, unit: "packs", name: "ramen or wheat noodles" },
+          { qty: 2, unit: "large", name: "eggs (soft-boiled 6.5 min for jammy yolk)" },
+          { qty: 6, unit: "pcs", name: "pan-seared dumplings / gyoza" },
+          { qty: 2, unit: "tbsp", name: "chili oil, chili flakes & savory seasoning" },
+          { qty: 1, unit: "tsp", name: "dried herbs & cracked black pepper" }
+        ],
+        steps: [
+          "Lower eggs into gently boiling water for 6.5 minutes, then transfer straight to cold water before peeling.",
+          "Pan-sear dumplings in a lightly oiled skillet until golden and crisp on the bottom.",
+          "Boil noodles until tender, drain most of the water, and toss thoroughly with chili oil and seasoning.",
+          "Plate in a red-and-white ceramic bowl with jammy egg halves, dumplings, chili flakes, and herbs."
+        ],
+        note: "Keep a spoonful of starchy noodle water handy to loosen the sauce if it thickens too quickly."
+      },
+      {
+        id: "berry-honey-pancake-stack-sun",
+        code: "PLATE 02",
+        title: "Berry, Cream & Honey Pancake Stack",
+        category: "Brunch & Eggs",
+        serviceCourse: "Brunch",
+        intensity: "Gentle",
+        passCue: "Finish with fresh berries and warm honey immediately before service.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.37 (2).jpeg",
+        altText: "Tall golden pancake stack topped with dark berries, cream, and honey drizzle on a white plate",
+        summary: "Fluffy golden pancakes stacked high and finished with dark berries, creamy topping, and warm honey.",
+        prep: "10 min",
+        cook: "12 min",
+        defaultTimerMinutes: 6,
+        baseServings: 2,
+        ingredients: [
+          { qty: 1, unit: "cup", name: "self-raising flour & pinch of salt" },
+          { qty: 0.75, unit: "cup", name: "milk & 1 whisked egg" },
+          { qty: 0.75, unit: "cup", name: "fresh dark berries & berry compote" },
+          { qty: 2, unit: "tbsp", name: "warm honey & thick cream dollop" }
+        ],
+        steps: [
+          "Whisk the batter until just combined so the pancakes stay tender and airy.",
+          "Cook thick rounds over medium-low heat until bubbles form on top, then flip until golden.",
+          "Stack on a white plate, spoon over berries and cream, and finish with a warm honey drizzle."
+        ],
+        note: "Warming the honey slightly helps it ribbon smoothly over the stack and plate edge."
+      },
+      {
+        id: "spicy-chili-noodles-closeup",
+        code: "PLATE 03",
+        title: "Crimson Bowl Chili Noodles & Gyoza Close-Up",
+        category: "Noodles & Bowls",
+        serviceCourse: "Main Course",
+        intensity: "Intense",
+        passCue: "Crack fresh black pepper over the exposed yolk at the pass.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.37.jpeg",
+        altText: "Close-up view of rich chili noodles, jammy egg yolk, and seared dumplings in a patterned red bowl",
+        summary: "Up-close evening plate of rich chili-coated noodles, runny jammy egg, and crisp-seared dumplings.",
+        prep: "10 min",
+        cook: "12 min",
+        defaultTimerMinutes: 7,
+        baseServings: 2,
+        ingredients: [
+          { qty: 2, unit: "packs", name: "wavy instant or fresh noodles" },
+          { qty: 2, unit: "large", name: "jammy soft-boiled eggs" },
+          { qty: 6, unit: "pcs", name: "golden pan-fried dumplings" },
+          { qty: 2, unit: "tbsp", name: "spiced chili sauce & herb garnish" }
+        ],
+        steps: [
+          "Soft-boil the eggs to a jammy center and chill briefly for clean peeling.",
+          "Crisp the dumplings in a skillet until lightly browned and heated through.",
+          "Coat cooked noodles in the spicy sauce, top with halved eggs and dumplings, and scatter herbs."
+        ],
+        note: "Crack fresh black pepper over the exposed yolk right before serving."
+      },
+      {
+        id: "braised-beef-broccolini-brick",
+        code: "PLATE 04",
+        title: "Glazed Braised Beef & Broccolini Bowls",
+        category: "Mains & Roasts",
+        serviceCourse: "Main Course",
+        intensity: "Bold",
+        passCue: "Spoon high-gloss pan reduction over beef beside crisp-tender broccolini.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.38 (1).jpeg",
+        altText: "Two patterned red-and-white ceramic bowls with glossy braised beef and green broccolini against a brick wall",
+        summary: "Deeply glazed braised beef served with green broccolini in patterned ceramic bowls under warm evening light.",
+        prep: "15 min",
+        cook: "60 min",
+        defaultTimerMinutes: 20,
+        baseServings: 2,
+        ingredients: [
+          { qty: 320, unit: "g", name: "braising beef chunks" },
+          { qty: 1.5, unit: "cups", name: "fresh broccolini / tenderstem broccoli" },
+          { qty: 0.5, unit: "cup", name: "glossy savory pan glaze / reduction" },
+          { qty: 1, unit: "cup", name: "cooked rice or savory base" }
+        ],
+        steps: [
+          "Sear beef until richly browned, then simmer gently with aromatics until tender.",
+          "Reduce the pan juices into a thick, glossy glaze and coat the tender meat.",
+          "Blanch or pan-sear the broccolini until bright green and crisp-tender, then serve in ceramic bowls."
+        ],
+        note: "Let the glaze reduce until it coats the back of a spoon for that signature sheen."
+      },
+      {
+        id: "pancake-stack-berries-cream-honey",
+        code: "PLATE 05",
+        title: "Stacked Pancakes with Berries & Cream",
+        category: "Brunch & Eggs",
+        serviceCourse: "Brunch",
+        intensity: "Gentle",
+        passCue: "Plate warm so the cream and honey melt softly into the top layer.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.38.jpeg",
+        altText: "Pancake stack topped with berries, cream, and honey drizzle",
+        summary: "Layered golden pancakes crowned with juicy berries, cream, and honey.",
+        prep: "10 min",
+        cook: "12 min",
+        defaultTimerMinutes: 6,
+        baseServings: 2,
+        ingredients: [
+          { qty: 1, unit: "cup", name: "pancake flour mix" },
+          { qty: 0.75, unit: "cup", name: "milk & 1 egg" },
+          { qty: 0.75, unit: "cup", name: "mixed berries & cream dollop" },
+          { qty: 2, unit: "tbsp", name: "honey drizzle" }
+        ],
+        steps: [
+          "Whisk batter smoothly and cook golden rounds on a medium-low skillet.",
+          "Layer the pancakes on a plate and top with berries and cream.",
+          "Finish with a generous drizzle of honey before serving."
+        ],
+        note: "Serve warm so the cream and honey melt gently into the stack."
+      },
+      {
+        id: "creamy-herb-mussels-pasta-bowl",
+        code: "PLATE 06",
+        title: "Creamy Herb Mussels & Pasta in Red Bowl",
+        category: "Mains & Roasts",
+        serviceCourse: "Main Course",
+        intensity: "Balanced",
+        passCue: "Toss pasta directly in emulsified herb cream and serve piping hot.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.39 (1).jpeg",
+        altText: "Creamy herb-coated mussels and pasta in a patterned red-and-white ceramic bowl",
+        summary: "Mussels and pasta coated in a rich garlic-herb cream sauce with chili flakes in a patterned bowl.",
+        prep: "12 min",
+        cook: "18 min",
+        defaultTimerMinutes: 10,
+        baseServings: 2,
+        ingredients: [
+          { qty: 300, unit: "g", name: "mussels & pasta of choice" },
+          { qty: 0.75, unit: "cup", name: "garlic & herb cream sauce" },
+          { qty: 1, unit: "tsp", name: "crushed chili flakes & dried herbs" },
+          { qty: 2, unit: "tbsp", name: "grated cheese" }
+        ],
+        steps: [
+          "Cook pasta until al dente and prepare mussels so they open cleanly and stay plump.",
+          "Simmer the herb cream sauce with chili flakes and cheese until velvety.",
+          "Toss pasta and mussels through the sauce and plate in a red-and-white ceramic bowl."
+        ],
+        note: "Discard any mussels that do not open after cooking."
+      },
+      {
+        id: "mussels-shrimp-linguine-wine",
+        code: "PLATE 07",
+        title: "Seafood Linguine with Mussels, Shrimp & White Wine",
+        category: "Mains & Roasts",
+        serviceCourse: "Main Course",
+        intensity: "Balanced",
+        passCue: "Pair with chilled white wine and finish with fresh herb scatter.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.39 (2).jpeg",
+        altText: "Bowls of mussels, shrimp, and pasta on a table beside a stemmed glass of white wine",
+        summary: "Mussels, shrimp, and pasta in a fragrant herb sauce paired with a chilled glass of white wine.",
+        prep: "15 min",
+        cook: "18 min",
+        defaultTimerMinutes: 10,
+        baseServings: 2,
+        ingredients: [
+          { qty: 200, unit: "g", name: "linguine or ribbon pasta" },
+          { qty: 250, unit: "g", name: "mussels & peeled shrimp" },
+          { qty: 0.5, unit: "cup", name: "creamy garlic-herb sauce" },
+          { qty: 1, unit: "glass", name: "chilled white wine for serving" }
+        ],
+        steps: [
+          "Cook the pasta until just tender and reserve a splash of cooking liquid.",
+          "Sauté shrimp briefly until pink, then combine with mussels and warm herb cream sauce.",
+          "Toss with pasta and serve alongside a chilled glass of white wine."
+        ],
+        note: "Cook shrimp just until opaque so they remain tender and sweet."
+      },
+      {
+        id: "creamy-seafood-skillet-toast",
+        code: "PLATE 08",
+        title: "Creamy Spiced Seafood & Toasted Bread",
+        category: "Street & Handhelds",
+        serviceCourse: "Light Meal",
+        intensity: "Bold",
+        passCue: "Rub warm toast with garlic and set beside the skillet immediately.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.39.jpeg",
+        altText: "Bowl of creamy spiced seafood with herbs and toasted bread on a gas stove",
+        summary: "Richly spiced creamy seafood with herbs and chili flakes served beside crisp toasted bread.",
+        prep: "12 min",
+        cook: "15 min",
+        defaultTimerMinutes: 10,
+        baseServings: 2,
+        ingredients: [
+          { qty: 250, unit: "g", name: "mussels & shrimp" },
+          { qty: 0.75, unit: "cup", name: "spiced tomato-cream herb sauce" },
+          { qty: 2, unit: "slices", name: "toasted country bread" },
+          { qty: 1, unit: "tsp", name: "chili flakes & mixed herbs" }
+        ],
+        steps: [
+          "Warm the spiced creamy sauce in a skillet until bubbling gently.",
+          "Fold in the seafood and cook until tender and well coated in the sauce.",
+          "Toast the bread slices until golden and serve alongside for dipping."
+        ],
+        note: "Rub the warm toast lightly with garlic before serving for extra aroma."
+      },
+      {
+        id: "seared-steak-broccolini-mash",
+        code: "PLATE 09",
+        title: "Sliced Seared Steak, Broccolini & Mash",
+        category: "Mains & Roasts",
+        serviceCourse: "Main Course",
+        intensity: "Bold",
+        passCue: "Slice steak across the grain after resting; fan over warm mash.",
+        imageSrc: "WhatsApp Image 2026-12-08 at 03.10.40 (1).jpeg",
+        altText: "Sliced seared steak with green broccolini and creamy mash in a red-and-white patterned bowl",
+        summary: "Sliced seared steak served over creamy mash with vibrant green broccolini in a patterned bowl.",
+        prep: "10 min",
+        cook: "14 min",
+        defaultTimerMinutes: 8,
+        baseServings: 2,
+        ingredients: [
+          { qty: 280, unit: "g", name: "thick-cut steak" },
+          { qty: 1.5, unit: "cups", name: "mashed potatoes" },
+          { qty: 1, unit: "cup", name: "fresh broccolini" },
+          { qty: 1, unit: "tbsp", name: "butter, sea salt & cracked black pepper" }
+        ],
+        steps: [
+          "Season the steak generously and sear in a hot pan to your preferred doneness, then rest.",
+          "Warm the mash and lightly sear or blanch the broccolini until bright green.",
+          "Slice the steak across the grain and plate over mash alongside the broccolini."
+        ],
+        note: "Resting the steak before slicing keeps the juices locked inside."
+      },
+      {
+        id: "baked-shakshuka-egg-sourdough",
+        code: "PLATE 10",
+        title: "Baked Shakshuka Egg & Rustic Sourdough",
+        category: "Brunch & Eggs",
+        serviceCourse: "Brunch",
+        intensity: "Balanced",
+        passCue: "Toast sourdough just before plating; finish egg with fresh herbs.",
+        imageSrc: "WhatsApp Image 2026-12-14 at 11.55.52.jpeg",
+        altText: "Baked egg in spiced tomato shakshuka sauce with fresh herbs and a thick slice of toasted rustic sourdough on a white plate",
+        summary: "Soft-baked egg nestled in a rich, savoury spiced tomato sauce, finished with fresh herbs and accompanied by crusty toasted rustic sourdough.",
+        prep: "12 min",
+        cook: "18 min",
+        defaultTimerMinutes: 8,
+        baseServings: 2,
+        ingredients: [
+          { qty: 2, unit: "large", name: "free-range eggs" },
+          { qty: 400, unit: "g", name: "crushed plum tomatoes" },
+          { qty: 1, unit: "small", name: "yellow onion, finely diced" },
+          { qty: 2, unit: "cloves", name: "garlic, minced" },
+          { qty: 1.5, unit: "tbsp", name: "extra-virgin olive oil" },
+          { qty: 1.5, unit: "tsp", name: "smoked paprika, ground cumin & crushed chili flakes" },
+          { qty: 2, unit: "thick slices", name: "rustic sourdough bread" },
+          { qty: 2, unit: "tbsp", name: "chopped fresh parsley & chives" }
+        ],
+        steps: [
+          "Warm the olive oil in a heavy oven-safe skillet over medium heat, then sauté the diced onion for 5 minutes until translucent.",
+          "Stir in the minced garlic, smoked paprika, cumin, and chili flakes for 45 seconds until fragrant.",
+          "Pour in the crushed tomatoes, season with sea salt and black pepper, and simmer for 8 minutes until thick and glossy.",
+          "Make small wells in the tomato sauce, crack in the eggs, and bake or cover for 6 to 8 minutes until the whites are set and yolks remain soft.",
+          "Toast the rustic sourdough slices until golden and crisp at the edges, then plate alongside the shakshuka and scatter with fresh herbs."
+        ],
+        note: "Brush the warm sourdough lightly with olive oil just before plating so it stays crisp against the rich tomato sauce."
+      },
+      {
+        id: "caramel-cookie-cold-brew-can",
+        code: "PLATE 11",
+        title: "Caramel Cookie Cold Brew in Glass Can",
+        category: "Drinks & Sweets",
+        serviceCourse: "Beverage",
+        intensity: "Bold",
+        passCue: "Add caramel ribbons immediately before service and crown with cookie.",
+        imageSrc: "WhatsApp Image 2026-12-14 at 11.50.19 (2).jpeg",
+        altText: "Chilled mocha-caramel cold brew coffee in a transparent glass can with caramel swirls, dark sandwich cookie, and black straw",
+        summary: "An indulgent chilled mocha-caramel coffee blend presented in a transparent glass can with caramel ribbons, a dark sandwich cookie, and straw.",
+        prep: "6 min",
+        cook: "0 min",
+        defaultTimerMinutes: 3,
+        baseServings: 1,
+        ingredients: [
+          { qty: 150, unit: "ml", name: "strong chilled cold brew coffee" },
+          { qty: 100, unit: "ml", name: "cold whole milk or barista oat milk" },
+          { qty: 1.5, unit: "tbsp", name: "rich dark chocolate mocha sauce" },
+          { qty: 2, unit: "tbsp", name: "salted caramel sauce, divided" },
+          { qty: 1, unit: "cup", name: "crushed or cubed crystal ice" },
+          { qty: 1, unit: "whole", name: "dark chocolate sandwich cookie for garnish" }
+        ],
+        steps: [
+          "Drizzle 1 tablespoon of salted caramel sauce around the inside walls of a chilled glass can to create visible amber ribbons.",
+          "Fill the glass can two-thirds full with ice cubes.",
+          "Whisk the cold brew coffee, dark chocolate mocha sauce, and remaining caramel together until smooth and velvety.",
+          "Pour the mocha-caramel coffee over the ice, then top slowly with cold milk for a marbled finish.",
+          "Place the dark sandwich cookie right on the surface rim, insert a dark straw, and serve immediately."
+        ],
+        note: "Chill the glass can in the freezer for 10 minutes beforehand so the caramel ribbons cling cleanly without melting too fast."
+      },
+      {
+        id: "blueberry-strawberry-pb-oat-bowl",
+        code: "PLATE 12",
+        title: "Blueberry, Strawberry & Peanut Butter Oat Bowl",
+        category: "Brunch & Eggs",
+        serviceCourse: "Breakfast",
+        intensity: "Gentle",
+        passCue: "Crown warm oats with cool whipped yoghurt and fresh berries at the pass.",
+        imageSrc: "WhatsApp Image 2026-12-14 at 11.50.19 (1).jpeg",
+        altText: "Creamy bowl of rolled oats topped with fresh blueberries, diced strawberries, a scoop of peanut butter, and whipped yoghurt",
+        summary: "Warm, creamy oats finished with fresh blueberries, diced strawberries, peanut butter, and a generous whipped-yoghurt topping.",
+        prep: "6 min",
+        cook: "8 min",
+        defaultTimerMinutes: 5,
+        baseServings: 1,
+        ingredients: [
+          { qty: 0.75, unit: "cup", name: "old-fashioned rolled oats" },
+          { qty: 1.25, unit: "cups", name: "whole milk or almond milk" },
+          { qty: 0.5, unit: "cup", name: "fresh blueberries" },
+          { qty: 0.5, unit: "cup", name: "ripe strawberries, diced" },
+          { qty: 1.5, unit: "tbsp", name: "creamy natural peanut butter" },
+          { qty: 3, unit: "tbsp", name: "thick whipped Greek yoghurt" },
+          { qty: 1, unit: "tbsp", name: "pure maple syrup or honey" }
+        ],
+        steps: [
+          "Combine the rolled oats, milk, and a pinch of fine sea salt in a small saucepan over medium heat.",
+          "Simmer gently for 6 to 8 minutes, stirring regularly until the oats are tender and luxuriously creamy.",
+          "Stir in the maple syrup or honey, then spoon the warm oats into a deep ceramic bowl.",
+          "Arrange the fresh blueberries and diced strawberries neatly over one side of the bowl.",
+          "Finish with a generous dollop of cool whipped Greek yoghurt and a spoonful of creamy peanut butter in the center."
+        ],
+        note: "Whisk the Greek yoghurt briefly with a fork before plating so it holds airy, cloud-like peaks over the warm oats."
+      },
+      {
+        id: "golden-pancakes-berries-wild-honey",
+        code: "PLATE 13",
+        title: "Golden Pancakes with Berries & Wild Honey",
+        category: "Brunch & Eggs",
+        serviceCourse: "Breakfast",
+        intensity: "Gentle",
+        passCue: "Finish with fresh berries and a glistening pour of wild honey.",
+        imageSrc: "WhatsApp Image 2026-12-14 at 11.50.19.jpeg",
+        altText: "Stack of golden pancakes on a white plate topped with sliced strawberries, blueberries, and a drizzle of wild honey",
+        summary: "Tender golden pancakes arranged beautifully and topped with fresh strawberries, blueberries, and a glistening pour of wild honey.",
+        prep: "10 min",
+        cook: "12 min",
+        defaultTimerMinutes: 5,
+        baseServings: 2,
+        ingredients: [
+          { qty: 1.25, unit: "cups", name: "all-purpose flour" },
+          { qty: 2, unit: "tsp", name: "baking powder" },
+          { qty: 1, unit: "tbsp", name: "caster sugar & pinch of sea salt" },
+          { qty: 1, unit: "large", name: "egg, room temperature" },
+          { qty: 1, unit: "cup", name: "whole milk" },
+          { qty: 2, unit: "tbsp", name: "melted unsalted butter, plus extra for pan" },
+          { qty: 0.75, unit: "cup", name: "fresh strawberries, quartered" },
+          { qty: 0.5, unit: "cup", name: "fresh blueberries" },
+          { qty: 3, unit: "tbsp", name: "wildflower honey" }
+        ],
+        steps: [
+          "Whisk together the flour, baking powder, caster sugar, and sea salt in a mixing bowl.",
+          "In a separate jug, whisk the egg, milk, and melted butter, then fold into the dry ingredients until just combined with a few small lumps remaining.",
+          "Heat a non-stick skillet over medium-low heat and brush lightly with butter.",
+          "Ladle 1/4-cup portions of batter onto the pan and cook for 2 minutes until bubbles surface, then flip and cook 90 seconds until evenly golden.",
+          "Stack the warm pancakes onto a white plate, scatter with quartered strawberries and blueberries, and finish with a slow pour of wild honey."
+        ],
+        note: "Avoid over-mixing the batter—resting it for 5 minutes before cooking yields a noticeably lighter, tender crumb."
+      },
+      {
+        id: "spiced-tomato-chickpeas-herb-rice",
+        code: "PLATE 14",
+        title: "Spiced Tomato Chickpeas with Herb Rice & Yogurt",
+        category: "Noodles & Bowls",
+        serviceCourse: "Main Course",
+        intensity: "Balanced",
+        passCue: "Serve chickpeas warm alongside herb rice, cool yoghurt, and fresh lemon.",
+        imageSrc: "WhatsApp Image 2026-12-14 at 11.50.18.jpeg",
+        altText: "Red-and-white patterned bowl filled with herb-flecked white rice, lemon wedge, spiced tomato chickpeas, and yoghurt dollops",
+        summary: "Flaky herb-flecked rice accompanied by richly spiced tomato chickpeas, fresh lemon, and cool yoghurt dollops in a patterned red-and-white bowl.",
+        prep: "12 min",
+        cook: "22 min",
+        defaultTimerMinutes: 15,
+        baseServings: 2,
+        ingredients: [
+          { qty: 1, unit: "cup", name: "long-grain basmati rice, rinsed" },
+          { qty: 400, unit: "g", name: "cooked chickpeas, drained and rinsed" },
+          { qty: 400, unit: "g", name: "crushed or finely chopped ripe tomatoes" },
+          { qty: 1, unit: "medium", name: "onion, finely diced" },
+          { qty: 3, unit: "cloves", name: "garlic, minced" },
+          { qty: 2, unit: "tbsp", name: "extra-virgin olive oil" },
+          { qty: 2, unit: "tsp", name: "ground cumin, coriander, smoked paprika & chili flakes" },
+          { qty: 3, unit: "tbsp", name: "finely chopped parsley & mint, divided" },
+          { qty: 0.5, unit: "cup", name: "thick plain yoghurt" },
+          { qty: 2, unit: "wedges", name: "fresh yellow lemon" }
+        ],
+        steps: [
+          "Simmer the rinsed basmati rice in salted water until tender and fluffy, then fluff with a fork and fold through half the chopped herbs.",
+          "Warm the olive oil in a wide skillet over medium heat and sauté the diced onion for 5 minutes until golden at the edges.",
+          "Add the garlic, cumin, coriander, smoked paprika, and chili flakes, stirring for 1 minute to bloom the spices.",
+          "Stir in the tomatoes and chickpeas with a splash of water, then simmer for 12 to 15 minutes until rich, saucy, and aromatic.",
+          "Spoon the herb-flecked rice into one half of a patterned bowl and the spiced chickpeas into the other, finishing with cool yoghurt dollops, remaining herbs, chili flakes, and a fresh lemon wedge."
+        ],
+        note: "A squeeze of fresh lemon over both the warm chickpeas and herbed rice right before eating sharpens every spice note."
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Noodles & Bowls",
+      "Brunch & Eggs",
+      "Mains & Roasts",
+      "Street & Handhelds",
+      "Drinks & Sweets"
+    ];
+
+    const SERVICE_COURSES = [
+      "All",
+      "Breakfast",
+      "Brunch",
+      "Main Course",
+      "Light Meal",
+      "Beverage"
+    ];
+
+    const INTENSITY_LEVELS = [
+      "All",
+      "Gentle",
+      "Balanced",
+      "Bold",
+      "Intense"
+    ];
+
+    // Safe Storage Helper
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem("zodiacKitchenAfterDarkSaved");
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return new Set();
+        return new Set(parsed.filter((item) => typeof item === "string"));
+      } catch (err) {
+        return new Set();
+      }
+    }
+
+    // Application State
+    let activeCategory = "All";
+    let searchQuery = "";
+    let showSavedOnly = false;
+    let currentScale = 1;
+    let activeRecipeId = null;
+    let activeStepIndex = 0;
+    let checkedIngredients = new Set();
+    let savedRecipes = loadSavedIds();
+    let lastFocusedElement = null;
+
+    // Tonight's Pass State
+    let passCourseFilter = "All";
+    let passIntensityFilter = "All";
+    let passCurrentRecipeId = RECIPES[0].id;
+
+    // Instrument-Grade Kitchen Timer State (Timestamp-driven)
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 16; // 100.53
+    let timerDurationMs = 600000;
+    let timerRemainingMs = 600000;
+    let timerEndTimestamp = null;
+    let timerTickHandle = null;
+    let timerState = "idle"; // "idle" | "running" | "paused" | "completed"
+    let timerMuted = false;
+    let chimePlayedForRun = false;
+    let audioCtx = null;
+
+    // DOM Elements
+    const heroFeaturedCardEl = document.getElementById("heroFeaturedCard");
+    const passCoursePillsEl = document.getElementById("passCoursePills");
+    const passIntensityPillsEl = document.getElementById("passIntensityPills");
+    const passStageEl = document.getElementById("passStage");
+    const passPrevBtnEl = document.getElementById("passPrevBtn");
+    const passNextBtnEl = document.getElementById("passNextBtn");
+
+    const categoryPillsEl = document.getElementById("categoryPills");
+    const catalogueGridEl = document.getElementById("catalogueGrid");
+    const resultsCountEl = document.getElementById("resultsCount");
+    const resetAllFiltersBtnEl = document.getElementById("resetAllFiltersBtn");
+    const searchInputEl = document.getElementById("searchInput");
+    const savedFilterBtnEl = document.getElementById("savedFilterBtn");
+    const savedCountBadgeEl = document.getElementById("savedCountBadge");
+
+    const backdropEl = document.getElementById("recipeBackdrop");
+    const recipeHolderEl = document.getElementById("recipeHolder");
+    const holderScrollEl = document.getElementById("holderScroll");
+    const closeHolderBtnEl = document.getElementById("closeHolderBtn");
+    const holderImgPlaceholderEl = document.getElementById("holderImgPlaceholder");
+    const holderCategoryEl = document.getElementById("holderCategory");
+    const holderDishTitleEl = document.getElementById("holderDishTitle");
+    const holderDishDescEl = document.getElementById("holderDishDesc");
+    const holderPassPlateEl = document.getElementById("holderPassPlate");
+    const holderPassCourseEl = document.getElementById("holderPassCourse");
+    const holderPassIntensityEl = document.getElementById("holderPassIntensity");
+    const holderPassCueEl = document.getElementById("holderPassCue");
+    const holderPrepEl = document.getElementById("holderPrep");
+    const holderCookEl = document.getElementById("holderCook");
+    const holderTotalTimeEl = document.getElementById("holderTotalTime");
+    const holderYieldEl = document.getElementById("holderYield");
+    const holderIngredientsEl = document.getElementById("holderIngredients");
+    const holderStepsEl = document.getElementById("holderSteps");
+    const holderNoteEl = document.getElementById("holderNote");
+    const checkedProgressEl = document.getElementById("checkedProgress");
+    const holderSaveBtnEl = document.getElementById("holderSaveBtn");
+    const holderPrintBtnEl = document.getElementById("holderPrintBtn");
+    const prevRecipeBtnEl = document.getElementById("prevRecipeBtn");
+    const nextRecipeBtnEl = document.getElementById("nextRecipeBtn");
+    const prevStepBtnEl = document.getElementById("prevStepBtn");
+    const nextStepBtnEl = document.getElementById("nextStepBtn");
+    const holderIndexIndicatorEl = document.getElementById("holderIndexIndicator");
+
+    const timerInstrumentEl = document.getElementById("timerInstrument");
+    const timerRingProgressEl = document.getElementById("timerRingProgress");
+    const timerStateLabelEl = document.getElementById("timerStateLabel");
+    const timerDisplayEl = document.getElementById("timerDisplay");
+    const timerStartPauseBtnEl = document.getElementById("timerStartPauseBtn");
+    const timerResetBtnEl = document.getElementById("timerResetBtn");
+    const timerMuteBtnEl = document.getElementById("timerMuteBtn");
+    const timerCustomFormEl = document.getElementById("timerCustomForm");
+    const timerCustomInputEl = document.getElementById("timerCustomInput");
+    const timerLiveAnnouncementEl = document.getElementById("timerLiveAnnouncement");
+
+    function persistSaved() {
+      savedCountBadgeEl.textContent = savedRecipes.size;
+      try {
+        localStorage.setItem("zodiacKitchenAfterDarkSaved", JSON.stringify([...savedRecipes]));
+      } catch (err) {
+        // Gracefully ignore storage quota/privacy restrictions
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function computeTotalMinutes(prepStr, cookStr) {
+      const p = parseInt(prepStr, 10) || 0;
+      const c = parseInt(cookStr, 10) || 0;
+      return `${p + c} min`;
+    }
+
+    function attachImageFallbackHandlers(rootEl) {
+      rootEl.querySelectorAll("img.food-photo").forEach((img) => {
+        img.addEventListener(
+          "error",
+          () => {
+            const parent = img.closest(".food-visual");
+            if (parent) {
+              parent.classList.add("img-fallback");
+              parent.setAttribute("data-fallback-label", img.dataset.title || "The Zodiac Kitchen");
+            }
+            img.style.display = "none";
+          },
+          { once: true }
+        );
+      });
+    }
+
+    function renderHeroFeature() {
+      const featured = RECIPES[0];
+      heroFeaturedCardEl.innerHTML = `
+        <div class="food-visual">
+          <img
+            class="food-photo"
+            src="${escapeHtml(featured.imageSrc)}"
+            alt="${escapeHtml(featured.altText)}"
+            data-title="${escapeHtml(featured.title)}"
+            loading="eager"
+          />
+          <div class="visual-top">
+            <span class="slot-pill">Featured · ${escapeHtml(featured.code)}</span>
+            <span class="slot-pill">@thezodiackitchen</span>
+          </div>
+          <div class="visual-bottom">
+            <span class="visual-course-tag">${escapeHtml(featured.serviceCourse)} · ${escapeHtml(featured.intensity)}</span>
+            <span class="visual-cta-pill">Open Recipe Holder →</span>
+          </div>
+        </div>
+      `;
+      attachImageFallbackHandlers(heroFeaturedCardEl);
+
+      heroFeaturedCardEl.addEventListener("click", () => openRecipeHolder(featured.id));
+      heroFeaturedCardEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openRecipeHolder(featured.id);
+        }
+      });
+    }
+
+    /* Tonight's Pass Logic */
+    function getPassPool() {
+      return RECIPES.filter((recipe) => {
+        const matchCourse = passCourseFilter === "All" || recipe.serviceCourse === passCourseFilter;
+        const matchIntensity = passIntensityFilter === "All" || recipe.intensity === passIntensityFilter;
+        return matchCourse && matchIntensity;
+      });
+    }
+
+    function renderPassFilters() {
+      passCoursePillsEl.innerHTML = SERVICE_COURSES.map(
+        (course) => `
+          <button
+            type="button"
+            class="pass-chip ${course === passCourseFilter ? "active" : ""}"
+            data-pass-course="${escapeHtml(course)}"
+            aria-pressed="${course === passCourseFilter}"
+          >
+            ${escapeHtml(course)}
+          </button>
+        `
+      ).join("");
+
+      passIntensityPillsEl.innerHTML = INTENSITY_LEVELS.map(
+        (level) => `
+          <button
+            type="button"
+            class="pass-chip ${level === passIntensityFilter ? "active" : ""}"
+            data-pass-intensity="${escapeHtml(level)}"
+            aria-pressed="${level === passIntensityFilter}"
+          >
+            ${escapeHtml(level)}
+          </button>
+        `
+      ).join("");
+
+      passCoursePillsEl.querySelectorAll("[data-pass-course]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          passCourseFilter = btn.dataset.passCourse;
+          const pool = getPassPool();
+          if (pool.length && !pool.some((r) => r.id === passCurrentRecipeId)) {
+            passCurrentRecipeId = pool[0].id;
+          }
+          renderPassFilters();
+          renderTonightsPass();
+        });
+      });
+
+      passIntensityPillsEl.querySelectorAll("[data-pass-intensity]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          passIntensityFilter = btn.dataset.passIntensity;
+          const pool = getPassPool();
+          if (pool.length && !pool.some((r) => r.id === passCurrentRecipeId)) {
+            passCurrentRecipeId = pool[0].id;
+          }
+          renderPassFilters();
+          renderTonightsPass();
+        });
+      });
+    }
+
+    function renderTonightsPass() {
+      const pool = getPassPool();
+      if (pool.length === 0) {
+        passStageEl.innerHTML = `
+          <div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--text-secondary); font-size: 13.5px;">
+            <span>No plates match this exact course and intensity pairing on Tonight's Pass.</span>
+            <button type="button" id="resetPassFilterBtn" class="pass-arrow-btn">Show All 14 Plates</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("resetPassFilterBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            passCourseFilter = "All";
+            passIntensityFilter = "All";
+            passCurrentRecipeId = RECIPES[0].id;
+            renderPassFilters();
+            renderTonightsPass();
+          });
+        }
+        return;
+      }
+
+      let currentIndex = pool.findIndex((r) => r.id === passCurrentRecipeId);
+      if (currentIndex === -1) {
+        currentIndex = 0;
+        passCurrentRecipeId = pool[0].id;
+      }
+
+      const activePlate = pool[currentIndex];
+      const plateNumberOnly = activePlate.code.replace("PLATE ", "");
+
+      passStageEl.innerHTML = `
+        <div class="pass-numeral-box">
+          <span class="pass-numeral">${escapeHtml(plateNumberOnly)}</span>
+          <span class="pass-numeral-sub">Selection ${currentIndex + 1} of ${pool.length}</span>
+        </div>
+
+        <div class="pass-spotlight-body">
+          <div class="pass-meta-line">
+            <span>${escapeHtml(activePlate.serviceCourse)}</span>
+            <span>•</span>
+            <span>${escapeHtml(activePlate.category)}</span>
+            <span>•</span>
+            <span class="intensity-dot" data-intensity="${escapeHtml(activePlate.intensity)}">
+              ${escapeHtml(activePlate.intensity)} Intensity
+            </span>
+          </div>
+          <h3 class="pass-dish-title">${escapeHtml(activePlate.title)}</h3>
+          <p class="pass-cue-line"><strong>Pass Cue</strong>${escapeHtml(activePlate.passCue)}</p>
+        </div>
+
+        <div class="pass-cta-group">
+          <button type="button" id="passOpenHolderBtn" class="pass-open-btn">
+            Open Recipe Holder →
+          </button>
+          <label for="passJumpSelect" class="sr-only">Jump directly to plate</label>
+          <select id="passJumpSelect" class="pass-jump-select" aria-label="Jump directly to a plate on Tonight's Pass">
+            ${pool
+              .map(
+                (item) =>
+                  `<option value="${escapeHtml(item.id)}" ${item.id === activePlate.id ? "selected" : ""}>${escapeHtml(item.code)} — ${escapeHtml(item.title)}</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+      `;
+
+      document.getElementById("passOpenHolderBtn").addEventListener("click", () => {
+        openRecipeHolder(activePlate.id);
+      });
+
+      document.getElementById("passJumpSelect").addEventListener("change", (e) => {
+        passCurrentRecipeId = e.target.value;
+        renderTonightsPass();
+      });
+    }
+
+    passPrevBtnEl.addEventListener("click", () => {
+      const pool = getPassPool();
+      if (!pool.length) return;
+      const idx = pool.findIndex((r) => r.id === passCurrentRecipeId);
+      const prevIdx = idx <= 0 ? pool.length - 1 : idx - 1;
+      passCurrentRecipeId = pool[prevIdx].id;
+      renderTonightsPass();
+    });
+
+    passNextBtnEl.addEventListener("click", () => {
+      const pool = getPassPool();
+      if (!pool.length) return;
+      const idx = pool.findIndex((r) => r.id === passCurrentRecipeId);
+      const nextIdx = idx === -1 || idx >= pool.length - 1 ? 0 : idx + 1;
+      passCurrentRecipeId = pool[nextIdx].id;
+      renderTonightsPass();
+    });
+
+    /* Category Pills & Catalogue */
+    function renderCategoryPills() {
+      categoryPillsEl.innerHTML = CATEGORIES.map(
+        (cat) => `
+          <button
+            type="button"
+            class="filter-pill ${cat === activeCategory ? "active" : ""}"
+            data-category="${escapeHtml(cat)}"
+            role="tab"
+            aria-selected="${cat === activeCategory}"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `
+      ).join("");
+
+      categoryPillsEl.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderCategoryPills();
+          renderCatalogue();
+        });
+      });
+    }
+
+    function getFilteredRecipes() {
+      const q = searchQuery.trim().toLowerCase();
+      return RECIPES.filter((recipe) => {
+        const matchesCat = activeCategory === "All" || recipe.category === activeCategory;
+        const matchesSaved = !showSavedOnly || savedRecipes.has(recipe.id);
+        const matchesSearch =
+          !q ||
+          recipe.title.toLowerCase().includes(q) ||
+          recipe.summary.toLowerCase().includes(q) ||
+          recipe.category.toLowerCase().includes(q) ||
+          recipe.serviceCourse.toLowerCase().includes(q) ||
+          recipe.intensity.toLowerCase().includes(q) ||
+          recipe.passCue.toLowerCase().includes(q) ||
+          recipe.code.toLowerCase().includes(q) ||
+          recipe.ingredients.some((ing) => ing.name.toLowerCase().includes(q));
+        return matchesCat && matchesSaved && matchesSearch;
+      });
+    }
+
+    function renderVisualMarkup(recipe, interactiveCard = true) {
+      return `
+        <img
+          class="food-photo"
+          src="${escapeHtml(recipe.imageSrc)}"
+          alt="${escapeHtml(recipe.altText)}"
+          data-title="${escapeHtml(recipe.title)}"
+          loading="lazy"
+        />
+        <div class="visual-top">
+          <span class="slot-pill">${escapeHtml(recipe.code)}</span>
+          ${
+            interactiveCard
+              ? `<button
+                   type="button"
+                   class="bookmark-btn ${savedRecipes.has(recipe.id) ? "saved" : ""}"
+                   data-bookmark-id="${escapeHtml(recipe.id)}"
+                   aria-label="${savedRecipes.has(recipe.id) ? "Remove bookmark for" : "Bookmark"} ${escapeHtml(recipe.title)}"
+                   aria-pressed="${savedRecipes.has(recipe.id)}"
+                   title="${savedRecipes.has(recipe.id) ? "Saved" : "Save recipe"}"
+                 >${savedRecipes.has(recipe.id) ? "♥" : "♡"}</button>`
+              : `<span class="slot-pill">@thezodiackitchen</span>`
+          }
+        </div>
+        <div class="visual-bottom">
+          <span class="visual-course-tag">${escapeHtml(recipe.serviceCourse)}</span>
+          ${interactiveCard ? `<span class="visual-cta-pill">Reveal Recipe →</span>` : `<span></span>`}
+        </div>
+      `;
+    }
+
+    function renderCatalogue() {
+      const list = getFilteredRecipes();
+      resultsCountEl.textContent = `${list.length} ${list.length === 1 ? "Plate" : "Plates"}`;
+
+      const hasActiveFilters = activeCategory !== "All" || showSavedOnly || searchQuery.trim() !== "";
+      resetAllFiltersBtnEl.hidden = !hasActiveFilters;
+
+      if (list.length === 0) {
+        catalogueGridEl.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 56px 24px; text-align: center; color: var(--text-secondary); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-secondary);">
+            <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; color: var(--text-primary); margin-bottom: 8px;">No plates match your current selection.</p>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">Clear your search query or reset filters to explore all fourteen evening plates.</p>
+            <button type="button" id="emptyResetBtn" class="action-btn">View All 14 Plates</button>
+          </div>
+        `;
+        const emptyResetBtn = document.getElementById("emptyResetBtn");
+        if (emptyResetBtn) {
+          emptyResetBtn.addEventListener("click", resetAllCatalogueFilters);
+        }
+        return;
+      }
+
+      catalogueGridEl.innerHTML = list
+        .map(
+          (recipe) => `
+            <article class="dish-card" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Open recipe for ${escapeHtml(recipe.title)}">
+              <div class="dish-visual-wrap">
+                <div class="food-visual">
+                  ${renderVisualMarkup(recipe, true)}
+                </div>
+              </div>
+              <div class="dish-body">
+                <div class="dish-meta-top">
+                  <span>${escapeHtml(recipe.category)}</span>
+                  <span class="intensity-dot" data-intensity="${escapeHtml(recipe.intensity)}">${escapeHtml(recipe.intensity)}</span>
+                </div>
+                <h2 class="dish-title">${escapeHtml(recipe.title)}</h2>
+                <p class="dish-summary">${escapeHtml(recipe.summary)}</p>
+                <p class="dish-pass-cue">${escapeHtml(recipe.passCue)}</p>
+                <div class="dish-footer">
+                  <span>Prep ${escapeHtml(recipe.prep)} · Cook ${escapeHtml(recipe.cook)}</span>
+                  <span>${recipe.baseServings} ${recipe.baseServings === 1 ? "serving" : "servings"}</span>
+                </div>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+
+      attachImageFallbackHandlers(catalogueGridEl);
+
+      catalogueGridEl.querySelectorAll(".dish-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("[data-bookmark-id]")) return;
+          openRecipeHolder(card.dataset.recipeId);
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.target.closest("[data-bookmark-id]")) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openRecipeHolder(card.dataset.recipeId);
+          }
+        });
+      });
+
+      catalogueGridEl.querySelectorAll("[data-bookmark-id]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSaveRecipe(btn.dataset.bookmarkId);
+        });
+      });
+
+      animateCardsIn();
+    }
+
+    function resetAllCatalogueFilters() {
+      activeCategory = "All";
+      searchQuery = "";
+      showSavedOnly = false;
+      searchInputEl.value = "";
+      savedFilterBtnEl.classList.remove("active");
+      savedFilterBtnEl.setAttribute("aria-pressed", "false");
+      renderCategoryPills();
+      renderCatalogue();
+    }
+
+    resetAllFiltersBtnEl.addEventListener("click", resetAllCatalogueFilters);
+
+    function toggleSaveRecipe(id) {
+      if (savedRecipes.has(id)) {
+        savedRecipes.delete(id);
+      } else {
+        savedRecipes.add(id);
+      }
+      persistSaved();
+      renderCatalogue();
+      if (activeRecipeId === id) {
+        updateHolderSaveButton();
+      }
+    }
+
+    function updateHolderSaveButton() {
+      const isSaved = savedRecipes.has(activeRecipeId);
+      holderSaveBtnEl.textContent = isSaved ? "Saved ♥" : "Save Recipe";
+      holderSaveBtnEl.classList.toggle("burgundy-active", isSaved);
+      holderSaveBtnEl.setAttribute("aria-pressed", String(isSaved));
+    }
+
+    function formatScaledQty(qty) {
+      if (typeof qty !== "number" || Number.isNaN(qty)) return escapeHtml(qty);
+      const scaled = qty * currentScale;
+      if (Number.isInteger(scaled)) return String(scaled);
+      const rounded = Math.round(scaled * 100) / 100;
+      const fractionMap = {
+        0.25: "1/4",
+        0.5: "1/2",
+        0.75: "3/4",
+        1.25: "1 1/4",
+        1.5: "1 1/2",
+        1.75: "1 3/4",
+        2.5: "2 1/2",
+        3.5: "3 1/2"
+      };
+      if (fractionMap[rounded]) return fractionMap[rounded];
+      return rounded.toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    /* Instrument-Grade Kitchen Timer (Timestamp-Based + Web Audio Chime) */
+    function initAudioContext() {
+      if (timerMuted) return null;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          const resumeResult = audioCtx.resume();
+          if (resumeResult && typeof resumeResult.catch === "function") {
+            resumeResult.catch(() => {});
+          }
+        }
+        return audioCtx;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function playCompletionChime() {
+      if (timerMuted || chimePlayedForRun) return;
+      chimePlayedForRun = true;
+      const ctx = initAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const notes = [880, 1174.66]; // Subtle A5 -> D6 kitchen pass bell
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.22 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 0.85);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + idx * 0.22);
+          osc.stop(now + idx * 0.22 + 0.9);
+        });
+      } catch (err) {
+        // Gracefully ignore audio failure
+      }
+    }
+
+    function clearTimerTick() {
+      if (timerTickHandle !== null) {
+        clearInterval(timerTickHandle);
+        timerTickHandle = null;
+      }
+    }
+
+    function syncTimerUI() {
+      timerInstrumentEl.setAttribute("data-timer-state", timerState);
+
+      const stateTextMap = {
+        idle: "Timer · Ready",
+        running: "Timer · Active",
+        paused: "Timer · Paused",
+        completed: "Timer · Complete"
+      };
+      timerStateLabelEl.textContent = stateTextMap[timerState] || "Timer";
+
+      const totalSeconds = Math.ceil(timerRemainingMs / 1000);
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      timerDisplayEl.textContent =
+        timerState === "completed"
+          ? "00:00"
+          : `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      const ratio = timerDurationMs > 0 ? Math.max(0, Math.min(1, timerRemainingMs / timerDurationMs)) : 0;
+      const dashOffset = RING_CIRCUMFERENCE * (1 - ratio);
+      timerRingProgressEl.style.strokeDashoffset = dashOffset.toFixed(2);
+
+      if (timerState === "running") {
+        timerStartPauseBtnEl.textContent = "Pause";
+      } else if (timerState === "paused") {
+        timerStartPauseBtnEl.textContent = "Resume";
+      } else {
+        timerStartPauseBtnEl.textContent = "Start";
+      }
+    }
+
+    function tickTimer() {
+      if (timerState !== "running" || timerEndTimestamp === null) return;
+      const now = Date.now();
+      const remaining = timerEndTimestamp - now;
+      if (remaining <= 0) {
+        timerRemainingMs = 0;
+        timerEndTimestamp = null;
+        timerState = "completed";
+        clearTimerTick();
+        syncTimerUI();
+        timerLiveAnnouncementEl.textContent = "Kitchen timer complete.";
+        playCompletionChime();
+      } else {
+        timerRemainingMs = remaining;
+        syncTimerUI();
+      }
+    }
+
+    function setTimerMinutes(minutes) {
+      const safeMinutes = Math.max(1, Math.min(180, Number(minutes) || 10));
+      clearTimerTick();
+      timerDurationMs = safeMinutes * 60 * 1000;
+      timerRemainingMs = timerDurationMs;
+      timerEndTimestamp = null;
+      timerState = "idle";
+      chimePlayedForRun = false;
+
+      document.querySelectorAll("[data-timer-min]").forEach((btn) => {
+        btn.classList.toggle("active-preset", Number(btn.dataset.timerMin) === safeMinutes);
+      });
+
+      syncTimerUI();
+    }
+
+    function startOrPauseTimer() {
+      initAudioContext();
+
+      if (timerState === "running") {
+        tickTimer();
+        // tickTimer may have completed the countdown at this exact moment.
+        // Never overwrite the completed state with a paused state.
+        if (timerState !== "running") return;
+        clearTimerTick();
+        timerEndTimestamp = null;
+        timerState = "paused";
+        syncTimerUI();
+        return;
+      }
+
+      if (timerState === "completed" || timerRemainingMs <= 0) {
+        timerRemainingMs = timerDurationMs;
+        chimePlayedForRun = false;
+      }
+
+      timerEndTimestamp = Date.now() + timerRemainingMs;
+      timerState = "running";
+      syncTimerUI();
+      clearTimerTick();
+      timerTickHandle = setInterval(tickTimer, 200);
+    }
+
+    function resetTimer() {
+      clearTimerTick();
+      timerRemainingMs = timerDurationMs;
+      timerEndTimestamp = null;
+      timerState = "idle";
+      chimePlayedForRun = false;
+      syncTimerUI();
+    }
+
+    timerStartPauseBtnEl.addEventListener("click", startOrPauseTimer);
+    timerResetBtnEl.addEventListener("click", resetTimer);
+
+    timerMuteBtnEl.addEventListener("click", () => {
+      timerMuted = !timerMuted;
+      timerMuteBtnEl.textContent = timerMuted ? "Muted" : "Sound On";
+      timerMuteBtnEl.setAttribute("aria-label", timerMuted ? "Unmute completion chime" : "Mute completion chime");
+      timerMuteBtnEl.setAttribute("aria-pressed", String(timerMuted));
+      if (!timerMuted) {
+        initAudioContext();
+      }
+    });
+
+    document.querySelectorAll("[data-timer-min]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setTimerMinutes(Number(btn.dataset.timerMin));
+      });
+    });
+
+    timerCustomFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = parseInt(timerCustomInputEl.value, 10);
+      if (val && val >= 1 && val <= 180) {
+        setTimerMinutes(val);
+        timerCustomInputEl.value = "";
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && timerState === "running") {
+        tickTimer();
+      }
+    });
+
+    /* Recipe Holder Modal */
+    function openRecipeHolder(id) {
+      const idx = RECIPES.findIndex((r) => r.id === id);
+      if (idx === -1) return;
+
+      lastFocusedElement = document.activeElement;
+      activeRecipeId = id;
+      passCurrentRecipeId = id;
+      renderTonightsPass();
+
+      currentScale = 1;
+      activeStepIndex = 0;
+      checkedIngredients.clear();
+
+      setTimerMinutes(RECIPES[idx].defaultTimerMinutes || 10);
+
+      document.querySelectorAll(".scale-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.scale) === 1);
+      });
+
+      renderRecipeHolderContent(idx);
+      backdropEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (window.__lenisInstance) {
+        window.__lenisInstance.stop();
+      }
+      holderScrollEl.scrollTop = 0;
+      closeHolderBtnEl.focus();
+    }
+
+    function renderRecipeHolderContent(idx) {
+      const recipe = RECIPES[idx];
+      holderImgPlaceholderEl.className = "food-visual";
+      holderImgPlaceholderEl.removeAttribute("data-fallback-label");
+      holderImgPlaceholderEl.innerHTML = renderVisualMarkup(recipe, false);
+      attachImageFallbackHandlers(holderImgPlaceholderEl);
+
+      holderCategoryEl.textContent = `01 · ${recipe.category} · ${recipe.code}`;
+      holderDishTitleEl.textContent = recipe.title;
+      holderDishDescEl.textContent = recipe.summary;
+
+      holderPassPlateEl.textContent = recipe.code;
+      holderPassCourseEl.textContent = recipe.serviceCourse;
+      holderPassIntensityEl.textContent = `${recipe.intensity} Intensity`;
+      holderPassIntensityEl.setAttribute("data-intensity", recipe.intensity);
+      holderPassCueEl.innerHTML = `<span>Pass Cue</span>${escapeHtml(recipe.passCue)}`;
+
+      holderPrepEl.textContent = recipe.prep;
+      holderCookEl.textContent = recipe.cook;
+      holderTotalTimeEl.textContent = computeTotalMinutes(recipe.prep, recipe.cook);
+
+      const scaledServings = formatScaledQty(recipe.baseServings);
+      holderYieldEl.textContent = `${scaledServings} ${Number(recipe.baseServings * currentScale) === 1 ? "serving" : "servings"}`;
+
+      holderIngredientsEl.innerHTML = recipe.ingredients
+        .map((ing, i) => {
+          const isChecked = checkedIngredients.has(i);
+          return `
+            <li class="ingredient-item ${isChecked ? "checked" : ""}" data-ing-idx="${i}">
+              <input type="checkbox" ${isChecked ? "checked" : ""} aria-label="${escapeHtml(ing.name)}" />
+              <span><strong>${formatScaledQty(ing.qty)} ${escapeHtml(ing.unit)}</strong> ${escapeHtml(ing.name)}</span>
+            </li>
+          `;
+        })
+        .join("");
+
+      holderIngredientsEl.querySelectorAll(".ingredient-item").forEach((li) => {
+        li.addEventListener("click", (e) => {
+          const idxNum = Number(li.dataset.ingIdx);
+          if (checkedIngredients.has(idxNum)) {
+            checkedIngredients.delete(idxNum);
+          } else {
+            checkedIngredients.add(idxNum);
+          }
+          if (e.target.tagName !== "INPUT") {
+            const cb = li.querySelector("input");
+            cb.checked = !cb.checked;
+          }
+          li.classList.toggle("checked", checkedIngredients.has(idxNum));
+          updateCheckedProgress(recipe.ingredients.length);
+        });
+      });
+
+      updateCheckedProgress(recipe.ingredients.length);
+
+      holderStepsEl.innerHTML = recipe.steps
+        .map(
+          (step, sIdx) => `
+            <li class="step-item ${sIdx === activeStepIndex ? "active-step" : ""}" data-step-idx="${sIdx}" tabindex="0" role="button" aria-current="${sIdx === activeStepIndex ? "step" : "false"}">
+              <p class="step-text">${escapeHtml(step)}</p>
+            </li>
+          `
+        )
+        .join("");
+
+      holderStepsEl.querySelectorAll(".step-item").forEach((stepEl) => {
+        const selectStep = () => {
+          setActiveCookingStep(Number(stepEl.dataset.stepIdx));
+        };
+        stepEl.addEventListener("click", selectStep);
+        stepEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectStep();
+          }
+        });
+      });
+
+      holderNoteEl.innerHTML = `<strong>06 · Chef's Final Note:</strong> ${escapeHtml(recipe.note)}`;
+      holderIndexIndicatorEl.textContent = `Plate ${idx + 1} of ${RECIPES.length}`;
+      updateHolderSaveButton();
+    }
+
+    function setActiveCookingStep(stepIdx) {
+      const stepEls = holderStepsEl.querySelectorAll(".step-item");
+      if (!stepEls.length) return;
+      activeStepIndex = Math.max(0, Math.min(stepEls.length - 1, stepIdx));
+      stepEls.forEach((el, i) => {
+        const isCurrent = i === activeStepIndex;
+        el.classList.toggle("active-step", isCurrent);
+        el.setAttribute("aria-current", isCurrent ? "step" : "false");
+      });
+    }
+
+    prevStepBtnEl.addEventListener("click", () => {
+      setActiveCookingStep(activeStepIndex - 1);
+    });
+
+    nextStepBtnEl.addEventListener("click", () => {
+      setActiveCookingStep(activeStepIndex + 1);
+    });
+
+    function updateCheckedProgress(total) {
+      checkedProgressEl.textContent = `${checkedIngredients.size} of ${total} ready`;
+    }
+
+    function closeRecipeHolder() {
+      clearTimerTick();
+      timerState = "idle";
+      timerEndTimestamp = null;
+      backdropEl.classList.remove("open");
+      document.body.style.overflow = "";
+      if (window.__lenisInstance) {
+        window.__lenisInstance.start();
+      }
+      activeRecipeId = null;
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalogue();
+    });
+
+    savedFilterBtnEl.addEventListener("click", () => {
+      showSavedOnly = !showSavedOnly;
+      savedFilterBtnEl.classList.toggle("active", showSavedOnly);
+      savedFilterBtnEl.setAttribute("aria-pressed", String(showSavedOnly));
+      renderCatalogue();
+    });
+
+    document.querySelectorAll(".scale-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentScale = Number(btn.dataset.scale);
+        document.querySelectorAll(".scale-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.scale) === currentScale);
+        });
+        const idx = RECIPES.findIndex((r) => r.id === activeRecipeId);
+        if (idx !== -1) renderRecipeHolderContent(idx);
+      });
+    });
+
+    holderSaveBtnEl.addEventListener("click", () => {
+      if (activeRecipeId) toggleSaveRecipe(activeRecipeId);
+    });
+
+    holderPrintBtnEl.addEventListener("click", () => {
+      window.print();
+    });
+
+    closeHolderBtnEl.addEventListener("click", closeRecipeHolder);
+
+    backdropEl.addEventListener("click", (e) => {
+      if (e.target === backdropEl) closeRecipeHolder();
+    });
+
+    // Keyboard & Focus Trap inside Modal
+    document.addEventListener("keydown", (e) => {
+      if (!backdropEl.classList.contains("open")) return;
+
+      if (e.key === "Escape") {
+        closeRecipeHolder();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const focusable = recipeHolderEl.querySelectorAll(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    prevRecipeBtnEl.addEventListener("click", () => {
+      const idx = RECIPES.findIndex((r) => r.id === activeRecipeId);
+      if (idx === -1) return;
+      const prevIdx = (idx - 1 + RECIPES.length) % RECIPES.length;
+      openRecipeHolder(RECIPES[prevIdx].id);
+    });
+
+    nextRecipeBtnEl.addEventListener("click", () => {
+      const idx = RECIPES.findIndex((r) => r.id === activeRecipeId);
+      if (idx === -1) return;
+      const nextIdx = (idx + 1) % RECIPES.length;
+      openRecipeHolder(RECIPES[nextIdx].id);
+    });
+
+    /* Motion Engineering: Safe GSAP + ScrollTrigger + Lenis Integration */
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function animateCardsIn() {
+      if (prefersReducedMotion || typeof window.gsap === "undefined") return;
+      const cards = catalogueGridEl.querySelectorAll(".dish-card");
+      if (!cards.length) return;
+      window.gsap.fromTo(
+        cards,
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.045,
+          ease: "power3.out",
+          clearProps: "transform,opacity"
+        }
+      );
+    }
+
+    function initMotionEngine() {
+      if (prefersReducedMotion) return;
+
+      try {
+        if (typeof window.Lenis !== "undefined") {
+          const lenis = new window.Lenis({
+            duration: 1.05,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true
+          });
+          window.__lenisInstance = lenis;
+
+          if (typeof window.gsap !== "undefined") {
+            if (typeof window.ScrollTrigger !== "undefined") {
+              window.gsap.registerPlugin(window.ScrollTrigger);
+              lenis.on("scroll", window.ScrollTrigger.update);
+            }
+            window.gsap.ticker.add((time) => {
+              lenis.raf(time * 1000);
+            });
+            window.gsap.ticker.lagSmoothing(0);
+          } else {
+            function rafLoop(time) {
+              lenis.raf(time);
+              requestAnimationFrame(rafLoop);
+            }
+            requestAnimationFrame(rafLoop);
+          }
+        }
+
+        if (typeof window.gsap !== "undefined") {
+          window.gsap.from(".hero-editorial > *", {
+            opacity: 0,
+            y: 18,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: "power3.out",
+            clearProps: "transform,opacity"
+          });
+
+          window.gsap.from("#heroFeaturedCard", {
+            opacity: 0,
+            y: 22,
+            duration: 0.85,
+            delay: 0.15,
+            ease: "power3.out",
+            clearProps: "transform,opacity"
+          });
+
+          if (typeof window.ScrollTrigger !== "undefined") {
+            window.gsap.from(".tonights-pass", {
+              opacity: 0,
+              y: 20,
+              duration: 0.7,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: ".tonights-pass",
+                start: "top 88%",
+                once: true
+              }
+            });
+          }
+        }
+      } catch (err) {
+        // Graceful fallback to native scrolling and CSS transitions
+      }
+    }
+
+    // Initialize Application
+    persistSaved();
+    renderHeroFeature();
+    renderPassFilters();
+    renderTonightsPass();
+    renderCategoryPills();
+    renderCatalogue();
+
+    window.addEventListener("DOMContentLoaded", initMotionEngine);
+
+  </script>
+</body>
+</html>
